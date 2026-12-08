@@ -1,7 +1,12 @@
+
 <?php
 require_once __DIR__ . "/../config/Database.php";
+require_once __DIR__ . "/MencatatAktivitas.php";
 
 class Transaksi {
+
+    use MencatatAktivitas;
+
     private $db;
 
     public function __construct() {
@@ -11,6 +16,8 @@ class Transaksi {
 
     // Menampilkan semua transaksi
     public function tampilkanSemua() {
+        $this->catatAktivitas("Melihat semua transaksi");
+
         return $this->db->query(
             "SELECT transaksi.*, mahasiswa.nama_mahasiswa
              FROM transaksi
@@ -37,7 +44,13 @@ class Transaksi {
             $keterangan
         );
 
-        return $stmt->execute();
+        $berhasil = $stmt->execute();
+
+        if ($berhasil) {
+            $this->catatAktivitas("Menambahkan transaksi " . $jenis);
+        }
+
+        return $berhasil;
     }
 
     // Mengubah transaksi
@@ -58,7 +71,13 @@ class Transaksi {
             $id
         );
 
-        return $stmt->execute();
+        $berhasil = $stmt->execute();
+
+        if ($berhasil) {
+            $this->catatAktivitas("Mengubah transaksi");
+        }
+
+        return $berhasil;
     }
 
     // Menghapus transaksi
@@ -68,7 +87,14 @@ class Transaksi {
         );
 
         $stmt->bind_param("i", $id);
-        return $stmt->execute();
+
+        $berhasil = $stmt->execute();
+
+        if ($berhasil) {
+            $this->catatAktivitas("Menghapus transaksi");
+        }
+
+        return $berhasil;
     }
 
     // Menghitung total pemasukan

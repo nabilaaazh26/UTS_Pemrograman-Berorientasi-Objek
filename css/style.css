@@ -725,3 +725,90 @@ td a {
         padding: 7px 5px;
     }
 }
+
+/* =========================
+   RIWAYAT AKTIVITAS
+   BABY BLUE & SOFT YELLOW
+========================= */
+
+.activity-header {
+    background: linear-gradient(135deg, #A9D8F5, #DDF2FF);
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.activity-header h1 {
+    color: #35536B;
+    margin-bottom: 8px;
+}
+
+.activity-header p {
+    color: #547B99;
+}
+
+/* CARD MAHASISWA */
+
+.activity-card-blue {
+    background: #DDF2FF;
+    border: 2px solid #A9D8F5;
+}
+
+.activity-card-yellow {
+    background: #FFF3C9;
+    border: 2px solid #F5DF91;
+}
+
+.activity-card h2 {
+    color: #547B99;
+    margin-bottom: 20px;
+}
+
+/* DAFTAR AKTIVITAS */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-item {
+    background: #FFFFFF;
+    padding: 17px 20px;
+    border-radius: 10px;
+    border-left: 5px solid #85C5EB;
+}
+
+.activity-item:nth-child(even) {
+    border-left-color: #EBCB68;
+}
+
+.activity-item h3 {
+    color: #426F91;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.activity-item small {
+    color: #8296A8;
+    font-size: 12px;
+}
+
+.activity-count {
+    display: inline-block;
+    background: #A9D8F5;
+    color: #35536B;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.activity-empty {
+    background: #FFF0B8;
+    color: #806A32;
+    padding: 15px;
+    border-radius: 10px;
+}
